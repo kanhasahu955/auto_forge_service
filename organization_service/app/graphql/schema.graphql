@@ -1,0 +1,131 @@
+# Organization Service GraphQL Schema
+# Generated from Strawberry. Endpoint: POST /api/v1/organizations/graphql
+# Playground: GET /api/v1/organizations/graphql
+
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+enum OrgType {
+  INDIVIDUAL
+  INSTITUTE
+  COLLEGE
+  COMPANY
+}
+
+enum OrgStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum ActivityType {
+  PRACTICE
+  ASSESSMENT
+  INTERVIEW
+  CONTEST
+}
+
+enum ActivityStatus {
+  ACTIVE
+  INACTIVE
+  DRAFT
+}
+
+type Organization {
+  id: Int!
+  name: String!
+  slug: String!
+  type: OrgType!
+  status: OrgStatus!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type Activity {
+  id: Int!
+  organizationId: Int!
+  type: ActivityType!
+  name: String!
+  slug: String!
+  status: ActivityStatus!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type OrganizationConnection {
+  items: [Organization!]!
+  total: Int!
+}
+
+type ActivityConnection {
+  items: [Activity!]!
+  total: Int!
+}
+
+type HealthInfo {
+  status: String!
+  service: String!
+}
+
+type Query {
+  """Health check"""
+  health: HealthInfo!
+
+  """List organizations with optional pagination"""
+  organizations(limit: Int = 20, offset: Int = 0): OrganizationConnection!
+
+  """Get organization by id or slug"""
+  organization(id: Int, slug: String): Organization
+
+  """List activities for an organization"""
+  activities(organizationId: Int!, type: ActivityType, limit: Int = 20, offset: Int = 0): ActivityConnection!
+
+  """Get activity by id"""
+  activity(id: Int!): Activity
+}
+
+input CreateOrganizationInput {
+  name: String!
+  slug: String!
+  type: OrgType = INDIVIDUAL
+  status: OrgStatus = ACTIVE
+}
+
+input UpdateOrganizationInput {
+  name: String
+  slug: String
+  type: OrgType
+  status: OrgStatus
+}
+
+input CreateActivityInput {
+  organizationId: Int!
+  type: ActivityType!
+  name: String!
+  slug: String!
+  status: ActivityStatus = ACTIVE
+}
+
+input UpdateActivityInput {
+  name: String
+  slug: String
+  status: ActivityStatus
+}
+
+type Mutation {
+  """Create organization"""
+  createOrganization(input: CreateOrganizationInput!): Organization!
+
+  """Update organization"""
+  updateOrganization(id: Int!, input: UpdateOrganizationInput!): Organization
+
+  """Create activity (Practice, Assessment, Interview, Contest)"""
+  createActivity(input: CreateActivityInput!): Activity!
+
+  """Update activity"""
+  updateActivity(id: Int!, input: UpdateActivityInput!): Activity
+}
+
+scalar DateTime

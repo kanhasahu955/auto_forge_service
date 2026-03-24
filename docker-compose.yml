@@ -1,0 +1,155 @@
+# AutoForge Platform — Microservices
+# Run: docker compose up -d
+# Gateway: http://localhost:8000
+# DB: auto_FORGE (MySQL). For PG cloud, replace DATABASE_URL env vars.
+
+services:
+  mysql:
+    image: mysql:8.0
+    ports: ["3306:3306"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-password}
+      MYSQL_DATABASE: auto_FORGE
+    volumes: [mysql_data:/var/lib/mysql]
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    volumes: [redis_data:/data]
+
+  auth:
+    build: ./auth_service
+    ports: ["8001:8001"]
+    environment:
+      - AUTH_DATABASE_URL=mysql+aiomysql://root:${MYSQL_ROOT_PASSWORD:-password}@mysql:3306/auto_FORGE
+      - AUTH_JWT_SECRET=${JWT_SECRET:-change-me}
+      - AUTH_REDIS_URL=redis://redis:6379/0
+      - REDIS_URL=redis://redis:6379/0
+    depends_on: [mysql, redis]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8001
+
+  question:
+    build: ./question_service
+    ports: ["8002:8002"]
+    environment:
+      - QUESTION_DATABASE_URL=mysql+aiomysql://root:${MYSQL_ROOT_PASSWORD:-password}@mysql:3306/auto_FORGE
+      - REDIS_URL=redis://redis:6379/1
+    depends_on: [mysql]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8002
+
+  assessment:
+    build: ./assessment_service
+    ports: ["8003:8003"]
+    environment:
+      - ASSESSMENT_DATABASE_URL=mysql+aiomysql://root:${MYSQL_ROOT_PASSWORD:-password}@mysql:3306/auto_FORGE
+      - REDIS_URL=redis://redis:6379/2
+    depends_on: [mysql]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8003
+
+  attempt:
+    build: ./attempt_service
+    ports: ["8004:8004"]
+    environment:
+      - ATTEMPT_DATABASE_URL=mysql+aiomysql://root:${MYSQL_ROOT_PASSWORD:-password}@mysql:3306/auto_FORGE
+      - REDIS_URL=redis://redis:6379/3
+    depends_on: [mysql]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8004
+
+  judge:
+    build: ./judge_service
+    ports: ["8005:8005"]
+    environment:
+      - JUDGE_REDIS_URL=redis://redis:6379/4
+      - REDIS_URL=redis://redis:6379/4
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8005
+
+  reporting:
+    build: ./reporting_service
+    ports: ["8006:8006"]
+    environment:
+      - REPORTING_DATABASE_URL=mysql+aiomysql://root:${MYSQL_ROOT_PASSWORD:-password}@mysql:3306/auto_FORGE
+      - REDIS_URL=redis://redis:6379/5
+    depends_on: [mysql]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8006
+
+  organization:
+    build: ./organization_service
+    ports: ["8007:8007"]
+    environment:
+      - ORG_DATABASE_URL=mysql+aiomysql://root:${MYSQL_ROOT_PASSWORD:-password}@mysql:3306/auto_FORGE
+    depends_on: [mysql]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8007
+
+  practice:
+    build: ./practice_service
+    ports: ["8008:8008"]
+    environment:
+      - PRACTICE_DATABASE_URL=mysql+aiomysql://root:${MYSQL_ROOT_PASSWORD:-password}@mysql:3306/auto_FORGE
+      - REDIS_URL=redis://redis:6379/6
+    depends_on: [mysql]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8008
+
+  contest:
+    build: ./contest_service
+    ports: ["8009:8009"]
+    environment:
+      - CONTEST_DATABASE_URL=mysql+aiomysql://root:${MYSQL_ROOT_PASSWORD:-password}@mysql:3306/auto_FORGE
+      - REDIS_URL=redis://redis:6379/7
+    depends_on: [mysql]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8009
+
+  interview:
+    build: ./interview_service
+    ports: ["8010:8010"]
+    environment:
+      - INTERVIEW_DATABASE_URL=mysql+aiomysql://root:${MYSQL_ROOT_PASSWORD:-password}@mysql:3306/auto_FORGE
+      - REDIS_URL=redis://redis:6379/8
+    depends_on: [mysql]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8010
+
+  proctoring:
+    build: ./proctoring_service
+    ports: ["8011:8011"]
+    environment:
+      - PROCTORING_DATABASE_URL=mysql+aiomysql://root:${MYSQL_ROOT_PASSWORD:-password}@mysql:3306/auto_FORGE
+      - REDIS_URL=redis://redis:6379/9
+    depends_on: [mysql]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8011
+
+  billing:
+    build: ./billing_service
+    ports: ["8012:8012"]
+    environment:
+      - BILLING_DATABASE_URL=mysql+aiomysql://root:${MYSQL_ROOT_PASSWORD:-password}@mysql:3306/auto_FORGE
+    depends_on: [mysql]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8012
+
+  gateway:
+    build: ./gateway
+    ports: ["8000:8000"]
+    environment:
+      - CORS_ORIGINS=${CORS_ORIGINS}
+      - AUTH_URL=http://auth:8001
+      - ORGANIZATION_URL=http://organization:8007
+      - QUESTION_URL=http://question:8002
+      - PRACTICE_URL=http://practice:8008
+      - ASSESSMENT_URL=http://assessment:8003
+      - ATTEMPT_URL=http://attempt:8004
+      - EXECUTION_URL=http://judge:8005
+      - CONTEST_URL=http://contest:8009
+      - INTERVIEW_URL=http://interview:8010
+      - REPORTING_URL=http://reporting:8006
+      - PROCTORING_URL=http://proctoring:8011
+      - BILLING_URL=http://billing:8012
+    depends_on: [auth, organization, question, practice, assessment, attempt, judge, contest, interview, reporting, proctoring, billing]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+volumes:
+  mysql_data: {}
+  redis_data: {}

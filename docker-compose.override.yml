@@ -1,0 +1,13 @@
+# Optional: Full stack with Nginx
+# Use: docker compose -f docker-compose.yml -f docker-compose.override.yml up -d
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.docker.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api
+    profiles:
+      - full

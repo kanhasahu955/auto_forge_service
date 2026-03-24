@@ -1,0 +1,14 @@
+# AutoForge — Full verbose logging (honcho start -f Procfile.verbose)
+auth: cd auth_service && env -u VIRTUAL_ENV uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
+organization: cd organization_service && env -u VIRTUAL_ENV uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8007
+question: cd question_service && env -u VIRTUAL_ENV uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8002
+practice: cd practice_service && env -u VIRTUAL_ENV uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8008
+assessment: cd assessment_service && env -u VIRTUAL_ENV uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8003
+attempt: cd attempt_service && env -u VIRTUAL_ENV uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8004
+judge: cd judge_service && env -u VIRTUAL_ENV uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8005
+contest: cd contest_service && env -u VIRTUAL_ENV uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8009
+interview: cd interview_service && env -u VIRTUAL_ENV uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8010
+reporting: cd reporting_service && env -u VIRTUAL_ENV uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8006
+proctoring: cd proctoring_service && env -u VIRTUAL_ENV uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8011
+billing: cd billing_service && env -u VIRTUAL_ENV uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8012
+gateway: cd gateway && env -u VIRTUAL_ENV uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000

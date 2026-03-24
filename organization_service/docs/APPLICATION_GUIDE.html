@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Forge — Organization Service | Complete Application Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --surface: #18181c;
+      --surface-2: #222228;
+      --text: #e4e4e7;
+      --text-muted: #a1a1aa;
+      --accent: #22c55e;
+      --accent-2: #3b82f6;
+      --accent-3: #a855f7;
+      --border: #27272a;
+      --gradient-1: linear-gradient(135deg, #22c55e 0%, #3b82f6 100%);
+      --gradient-2: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 4rem 0;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    header h1 {
+      font-size: 2.75rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+    }
+
+    section {
+      margin-bottom: 4rem;
+      animation: fadeInUp 0.6s ease-out;
+      animation-fill-mode: both;
+    }
+
+    section:nth-child(2) { animation-delay: 0.1s; }
+    section:nth-child(3) { animation-delay: 0.2s; }
+    section:nth-child(4) { animation-delay: 0.3s; }
+    section:nth-child(5) { animation-delay: 0.4s; }
+    section:nth-child(6) { animation-delay: 0.5s; }
+    section:nth-child(7) { animation-delay: 0.6s; }
+    section:nth-child(8) { animation-delay: 0.7s; }
+    section:nth-child(9) { animation-delay: 0.8s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    @keyframes flowLine {
+      0% { stroke-dashoffset: 100; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.75rem;
+      color: var(--accent-2);
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin: 1rem 0;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .flow-steps {
+      display: grid;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface-2);
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      animation: fadeInUp 0.5s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .flow-step:nth-child(1) { animation-delay: 0.1s; }
+    .flow-step:nth-child(2) { animation-delay: 0.2s; }
+    .flow-step:nth-child(3) { animation-delay: 0.3s; }
+    .flow-step:nth-child(4) { animation-delay: 0.4s; }
+    .flow-step:nth-child(5) { animation-delay: 0.5s; }
+    .flow-step:nth-child(6) { animation-delay: 0.6s; }
+    .flow-step:nth-child(7) { animation-delay: 0.7s; }
+    .flow-step:nth-child(8) { animation-delay: 0.8s; }
+
+    .flow-step .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.1rem;
+      min-width: 2rem;
+    }
+
+    .flow-step strong {
+      color: var(--text);
+    }
+
+    .flow-step code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      background: var(--bg);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      color: var(--accent);
+    }
+
+    .img-container {
+      margin: 2rem 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .img-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .img-container:hover img {
+      transform: scale(1.02);
+    }
+
+    .img-caption {
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    td {
+      color: var(--text-muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .badge-green { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
+    .badge-blue { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+    .badge-purple { background: rgba(168, 85, 247, 0.2); color: #a855f7; }
+
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+
+    .persona-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .persona-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.15);
+    }
+
+    .persona-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .persona-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .persona-card p {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+    }
+
+    .toc h3 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    .toc ul {
+      list-style: none;
+    }
+
+    .toc li {
+      margin: 0.5rem 0;
+      padding-left: 1rem;
+      border-left: 3px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .toc li:hover {
+      border-left-color: var(--accent);
+    }
+
+    .toc a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .toc a:hover {
+      color: var(--accent);
+    }
+
+    @media print {
+      body { background: white; color: #333; }
+      .card, .flow-step, .persona-card { background: #f8f9fa; border-color: #dee2e6; }
+      .img-container { border-color: #dee2e6; }
+      h2 { border-color: #22c55e; }
+      .badge-green { background: #d1fae5; }
+      .badge-blue { background: #dbeafe; }
+      .badge-purple { background: #f3e8ff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Auto Forge — Organization Service</h1>
+      <p>Complete Application Guide • Architecture • Workflow • Real-World Flow</p>
+    </header>
+
+    <nav class="toc">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#overview">1. Overview & How It Starts</a></li>
+        <li><a href="#architecture">2. System Architecture</a></li>
+        <li><a href="#workflow">3. Organization Flow (8 Steps)</a></li>
+        <li><a href="#realworld">4. Real-World User Journey</a></li>
+        <li><a href="#data">5. Data Model & Database</a></li>
+        <li><a href="#scalability">6. Modular & Scalable Design</a></li>
+      </ul>
+    </nav>
+
+    <section id="overview">
+      <h2>1. Overview & How It Starts</h2>
+      <p>
+        <strong>Auto Forge</strong> is an assessment and recruitment platform. The <strong>Organization Service</strong>
+        is the core microservice that manages companies, their teams, assessments, candidate invitations, and evaluation reports.
+      </p>
+      <div class="card">
+        <h3>Where It All Begins</h3>
+        <p>
+          A <strong>company</strong> creates an account (organization signup). They invite <strong>team members</strong>
+          (Owner, Admin, Recruiter, Interviewer) who will create and manage assessments. Recruiters design assessments
+          (e.g., "Backend Developer Test"), add <strong>questions</strong> (Coding, MCQ, SQL), and invite <strong>candidates</strong>
+          by email. Candidates receive a link, take the test with a timer, and results are auto-evaluated. The recruiter
+          sees <strong>scores and rankings</strong> in a report.
+        </p>
+      </div>
+      <div class="persona-grid">
+        <div class="persona-card">
+          <div class="icon">🏢</div>
+          <h4>Company Admin</h4>
+          <p>Creates org, invites team, manages roles</p>
+        </div>
+        <div class="persona-card">
+          <div class="icon">👤</div>
+          <h4>Recruiter</h4>
+          <p>Creates assessments, adds questions, invites candidates</p>
+        </div>
+        <div class="persona-card">
+          <div class="icon">🎯</div>
+          <h4>Candidate</h4>
+          <p>Receives invite, takes test, gets report</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>2. System Architecture</h2>
+      <p>
+        The platform uses a <strong>microservices</strong> architecture. The Organization Service runs on port <strong>8007</strong>,
+        alongside Auth (8001), Question (8002), and other services. It uses <strong>MySQL</strong> for persistence and
+        <strong>Redis</strong> for caching/sessions.
+      </p>
+      <div class="img-container">
+        <img src="assets/architecture-overview.png" alt="System Architecture" onerror="this.style.display='none'">
+        <div class="img-caption">Figure 1: High-level system architecture — clients, gateway, microservices, database</div>
+      </div>
+      <div class="card">
+        <h3>Key Components</h3>
+        <table>
+          <tr><th>Component</th><th>Technology</th><th>Role</th></tr>
+          <tr><td>Organization Service</td><td><span class="badge badge-green">FastAPI</span></td><td>REST + GraphQL API for orgs, assessments, attempts</td></tr>
+          <tr><td>Auth Service</td><td><span class="badge badge-blue">FastAPI</span></td><td>Users, JWT, RBAC</td></tr>
+          <tr><td>Database</td><td><span class="badge badge-purple">MySQL</span></td><td>Organizations, members, questions, attempts</td></tr>
+          <tr><td>Cache</td><td><span class="badge badge-purple">Redis</span></td><td>Sessions, rate limiting</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <h2>3. Organization Flow (8 Steps)</h2>
+      <p>
+        The complete workflow from organization signup to report generation. Each step is implemented via REST and GraphQL endpoints.
+      </p>
+      <div class="img-container">
+        <img src="assets/organization-flow-8-steps.png" alt="8-Step Organization Flow" onerror="this.style.display='none'">
+        <div class="img-caption">Figure 2: 8-step organization flow diagram</div>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <span class="num">1</span>
+          <div>
+            <strong>Organization Signup</strong> — Company creates account via <code>POST /</code> or <code>createOrganization</code>.
+            Defines name, slug, type (COMPANY/INSTITUTE/COLLEGE/INDIVIDUAL), status.
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="num">2</span>
+          <div>
+            <strong>Invite Team Members</strong> — Send email invite with role: Owner, Admin, Recruiter, Interviewer.
+            <code>POST /{org_id}/invitations</code> or <code>inviteMember</code>. Token generated for invite link.
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="num">3</span>
+          <div>
+            <strong>Create Assessment</strong> — e.g. "Backend Developer Test". <code>POST /{org_id}/assessments</code>.
+            Set name, slug, duration_minutes, description, status (DRAFT/ACTIVE).
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="num">4</span>
+          <div>
+            <strong>Add Questions</strong> — Coding, MCQ, SQL. <code>POST /{org_id}/assessments/{id}/questions</code>.
+            Each question has type, title, content, options (MCQ), correct_answer, max_score.
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="num">5</span>
+          <div>
+            <strong>Invite Candidates</strong> — Email invitation with unique link. <code>POST /.../invitations</code>.
+            Candidate receives link to start assessment.
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="num">6</span>
+          <div>
+            <strong>Candidate Attempts Test</strong> — Timer starts. <code>POST /.../attempts</code>.
+            Candidate writes code, selects MCQ, runs SQL. Autosave and proctoring events supported.
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="num">7</span>
+          <div>
+            <strong>Auto Evaluation</strong> — Code runs in sandbox. <code>POST /.../submissions</code>, <code>PATCH .../submit</code>.
+            Scores computed for Coding, MCQ, SQL. Status: SUBMITTED → EVALUATING → EVALUATED.
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="num">8</span>
+          <div>
+            <strong>Report Generation</strong> — <code>GET .../attempts/{id}/result</code>. Total score, max score,
+            percentage, rank. Recruiter shortlists or rejects based on report.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="realworld">
+      <h2>4. Real-World User Journey</h2>
+      <p>
+        How different personas interact with the system in a real recruitment scenario.
+      </p>
+      <div class="img-container">
+        <img src="assets/real-world-user-journey.png" alt="Real-World User Journey" onerror="this.style.display='none'">
+        <div class="img-caption">Figure 3: User journey — Company → Recruiter → Candidate</div>
+      </div>
+      <div class="card">
+        <h3>Timeline: What Happens Where</h3>
+        <table>
+          <tr><th>Phase</th><th>Who</th><th>Action</th><th>Service / Endpoint</th></tr>
+          <tr><td>Day 1</td><td>Company</td><td>Sign up, create org</td><td>Organization Service: POST /</td></tr>
+          <tr><td>Day 1</td><td>Company</td><td>Invite recruiter@company.com</td><td>POST /{org_id}/invitations</td></tr>
+          <tr><td>Day 2</td><td>Recruiter</td><td>Accepts invite, logs in</td><td>Auth Service: Login</td></tr>
+          <tr><td>Day 2</td><td>Recruiter</td><td>Creates "Backend Developer Test"</td><td>POST /{org_id}/assessments</td></tr>
+          <tr><td>Day 2</td><td>Recruiter</td><td>Adds 5 Coding, 3 MCQ, 2 SQL questions</td><td>POST /.../questions</td></tr>
+          <tr><td>Day 3</td><td>Recruiter</td><td>Invites 10 candidates by email</td><td>POST /.../invitations</td></tr>
+          <tr><td>Day 4</td><td>Candidate</td><td>Clicks email link, starts test</td><td>POST /.../attempts</td></tr>
+          <tr><td>Day 4</td><td>Candidate</td><td>Submits answers, timer ends</td><td>PATCH .../submit</td></tr>
+          <tr><td>Day 4</td><td>System</td><td>Auto-evaluation (sandbox runs code)</td><td>Judge/Question service</td></tr>
+          <tr><td>Day 5</td><td>Recruiter</td><td>Views scores, rankings, shortlists</td><td>GET .../result</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="data">
+      <h2>5. Data Model & Database</h2>
+      <p>
+        The schema is modular: Organization is the root; members, assessments, and activities branch from it.
+      </p>
+      <div class="img-container">
+        <img src="assets/database-erd.png" alt="Database ER Diagram" onerror="this.style.display='none'">
+        <div class="img-caption">Figure 4: Entity relationship diagram</div>
+      </div>
+      <div class="card">
+        <h3>Core Entities</h3>
+        <ul style="list-style: none; color: var(--text-muted);">
+          <li style="margin: 0.5rem 0;">• <strong>Organization</strong> → OrganizationMember, MemberInvitation, Assessment, Activity</li>
+          <li style="margin: 0.5rem 0;">• <strong>Assessment</strong> → Question, CandidateInvitation, TestAttempt</li>
+          <li style="margin: 0.5rem 0;">• <strong>TestAttempt</strong> → QuestionSubmission, AttemptResult</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="scalability">
+      <h2>6. Modular & Scalable Design</h2>
+      <p>
+        The service is built for modularity and horizontal scaling. Each microservice can scale independently.
+      </p>
+      <div class="img-container">
+        <img src="assets/scalability-architecture.png" alt="Scalability Architecture" onerror="this.style.display='none'">
+        <div class="img-caption">Figure 5: Scalability — load balancer, multiple instances, DB replicas</div>
+      </div>
+      <div class="card">
+        <h3>Modularity</h3>
+        <ul style="color: var(--text-muted); margin-left: 1.25rem;">
+          <li><strong>Separate services</strong> — Auth, Organization, Question, Judge, etc. can deploy independently</li>
+          <li><strong>REST + GraphQL</strong> — Clients choose their preferred API style</li>
+          <li><strong>Clear boundaries</strong> — Organization owns org data; Auth owns users; references via IDs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Scalability</h3>
+        <ul style="color: var(--text-muted); margin-left: 1.25rem;">
+          <li><strong>Stateless API</strong> — Horizontal scaling with multiple Uvicorn workers</li>
+          <li><strong>Connection pooling</strong> — MySQL pool, Redis connection reuse</li>
+          <li><strong>Async I/O</strong> — Non-blocking for high concurrency</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer style="margin-top: 4rem; padding: 2rem 0; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+      <p>Auto Forge — Organization Service • Complete Application Guide</p>
+      <p>Open in browser, then Print → Save as PDF for a printable document.</p>
+    </footer>
+  </div>
+</body>
+</html>

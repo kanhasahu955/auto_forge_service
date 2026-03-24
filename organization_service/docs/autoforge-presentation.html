@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoForge — Smart Recruitment & Assessment Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --accent: #22c55e;
+      --bg: #0c0c0f;
+      --surface: #16161a;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .presentation {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 4rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 1;
+    }
+
+    .slide.slide-out {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+
+    .logo {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .tagline {
+      font-size: 1.25rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: var(--muted);
+      text-align: center;
+      max-width: 600px;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.02); }
+    }
+
+    @keyframes flowRight {
+      from { width: 0; opacity: 0; }
+      to { width: 100%; opacity: 1; }
+    }
+
+    @keyframes stepIn {
+      from { opacity: 0; transform: translateY(15px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Flow animation */
+    .flow-container {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      min-width: 140px;
+      text-align: center;
+      animation: stepIn 0.6s ease both;
+    }
+
+    .flow-step .num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .flow-step span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .flow-arrow {
+      color: var(--primary);
+      font-size: 1.5rem;
+      align-self: center;
+      animation: pulse 2s infinite;
+    }
+
+    /* Benefits grid */
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 2rem 0;
+    }
+
+    .benefit-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      animation: stepIn 0.6s ease both;
+    }
+
+    .benefit-card:nth-child(1) { animation-delay: 0.1s; }
+    .benefit-card:nth-child(2) { animation-delay: 0.2s; }
+    .benefit-card:nth-child(3) { animation-delay: 0.3s; }
+
+    .benefit-card .icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Personas */
+    .personas {
+      display: flex;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .persona {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      min-width: 200px;
+      animation: stepIn 0.6s ease both;
+    }
+
+    .persona .emoji {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .persona h3 { font-size: 1.2rem; margin-bottom: 0.25rem; }
+    .persona p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Progress bar */
+    .progress-bar {
+      height: 4px;
+      background: var(--surface);
+      border-radius: 2px;
+      overflow: hidden;
+      width: 200px;
+      margin: 2rem auto;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      animation: flowRight 2s ease forwards;
+    }
+
+    /* Slide counter */
+    .slide-counter {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      z-index: 100;
+    }
+
+    /* CTA slide */
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .cta-btn {
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s;
+    }
+
+    .cta-btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+    }
+
+    .cta-btn.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--primary);
+    }
+
+    .cta-btn:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <div class="presentation">
+    <!-- Slide 1: Title -->
+    <div class="slide active" data-slide="1">
+      <div class="logo">AutoForge</div>
+      <p class="tagline">Smart Recruitment & Assessment Platform</p>
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+      <p class="subtitle">From hiring to evaluation — one platform for modern recruitment</p>
+    </div>
+
+    <!-- Slide 2: The Problem -->
+    <div class="slide" data-slide="2">
+      <h2>The Challenge</h2>
+      <p class="subtitle" style="margin-bottom: 2rem;">Recruiters spend too much time on manual processes</p>
+      <div class="flow-container">
+        <div class="flow-step"><span>Manual screening</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>Unstructured tests</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>Delayed feedback</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>Lost candidates</span></div>
+      </div>
+      <p class="subtitle">AutoForge changes that.</p>
+    </div>
+
+    <!-- Slide 3: The Solution -->
+    <div class="slide" data-slide="3">
+      <h2>The Solution</h2>
+      <p class="subtitle" style="margin-bottom: 2rem;">One platform. End-to-end. Automated.</p>
+      <div class="benefits">
+        <div class="benefit-card">
+          <div class="icon">🏢</div>
+          <h3>Company Signup</h3>
+          <p>Create your org, invite your team in seconds</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">📝</div>
+          <h3>Smart Assessments</h3>
+          <p>Coding, MCQ, SQL — timer-enabled, auto-evaluated</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">📊</div>
+          <h3>Instant Reports</h3>
+          <p>Scores, rankings, shortlist — at a glance</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: How It Works -->
+    <div class="slide" data-slide="4">
+      <h2>How It Works</h2>
+      <p class="subtitle" style="margin-bottom: 2rem;">Simple 4-step flow for recruiters</p>
+      <div class="flow-container">
+        <div class="flow-step">
+          <span class="num">1</span>
+          <span>Create Assessment</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="num">2</span>
+          <span>Add Questions</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="num">3</span>
+          <span>Invite Candidates</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="num">4</span>
+          <span>Get Reports</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: For Everyone -->
+    <div class="slide" data-slide="5">
+      <h2>Built for Everyone</h2>
+      <p class="subtitle" style="margin-bottom: 2rem;">Every role, every need</p>
+      <div class="personas">
+        <div class="persona">
+          <div class="emoji">👔</div>
+          <h3>Companies</h3>
+          <p>Manage teams, roles, and assessments</p>
+        </div>
+        <div class="persona">
+          <div class="emoji">🎯</div>
+          <h3>Recruiters</h3>
+          <p>Create tests, invite candidates, shortlist</p>
+        </div>
+        <div class="persona">
+          <div class="emoji">💻</div>
+          <h3>Candidates</h3>
+          <p>Take tests anytime, get instant feedback</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6: Key Features -->
+    <div class="slide" data-slide="6">
+      <h2>Key Features</h2>
+      <p class="subtitle" style="margin-bottom: 2rem;">What makes AutoForge different</p>
+      <div class="benefits">
+        <div class="benefit-card">
+          <div class="icon">⏱️</div>
+          <h3>Timer-Enabled</h3>
+          <p>Fair, time-bound assessments</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">🤖</div>
+          <h3>Auto Evaluation</h3>
+          <p>Code runs in sandbox, instant scores</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">📧</div>
+          <h3>Email Invites</h3>
+          <p>One-click links for candidates</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7: CTA -->
+    <div class="slide" data-slide="7">
+      <div class="logo">AutoForge</div>
+      <p class="tagline" style="margin: 1rem 0;">Ready to transform your hiring?</p>
+      <p class="subtitle" style="margin-bottom: 1rem;">Get started today</p>
+      <div class="cta-buttons">
+        <button class="cta-btn primary">Request Demo</button>
+        <button class="cta-btn secondary">Contact Us</button>
+      </div>
+    </div>
+
+    <div class="slide-counter">
+      <span id="current">1</span> / <span id="total">7</span>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    document.getElementById('total').textContent = total;
+
+    let current = 0;
+
+    function showSlide(index) {
+      slides.forEach((s, i) => {
+        s.classList.remove('active', 'slide-out');
+        if (i === index) s.classList.add('active');
+        if (i < index) s.classList.add('slide-out');
+      });
+      current = index;
+      document.getElementById('current').textContent = index + 1;
+    }
+
+    // Auto-advance every 6 seconds
+    setInterval(() => {
+      current = (current + 1) % total;
+      showSlide(current);
+    }, 6000);
+
+    // Click to advance
+    document.addEventListener('click', () => {
+      current = (current + 1) % total;
+      showSlide(current);
+    });
+
+    // Keyboard
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        current = (current + 1) % total;
+        showSlide(current);
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        current = (current - 1 + total) % total;
+        showSlide(current);
+      }
+    });
+  </script>
+</body>
+</html>

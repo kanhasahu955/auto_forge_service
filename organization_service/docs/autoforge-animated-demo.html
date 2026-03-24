@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoForge — Animated Demo (Record for GIF)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0c0c0f;
+      color: #fafafa;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .demo {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .logo {
+      font-size: 2.25rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #6366f1 0%, #22c55e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      margin-bottom: 2rem;
+      animation: logoPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.02); opacity: 0.95; }
+    }
+
+    .flow-animation {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+
+    .step {
+      background: #16161a;
+      border: 2px solid rgba(99, 102, 241, 0.4);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      text-align: center;
+      min-width: 130px;
+      animation: stepBounce 2s ease-in-out infinite;
+    }
+
+    .step:nth-child(1) { animation-delay: 0s; }
+    .step:nth-child(3) { animation-delay: 0.2s; }
+    .step:nth-child(5) { animation-delay: 0.4s; }
+    .step:nth-child(7) { animation-delay: 0.6s; }
+    .step:nth-child(9) { animation-delay: 0.8s; }
+
+    @keyframes stepBounce {
+      0%, 100% { transform: translateY(0); border-color: rgba(99, 102, 241, 0.4); }
+      50% { transform: translateY(-5px); border-color: rgba(99, 102, 241, 0.8); box-shadow: 0 8px 25px rgba(99, 102, 241, 0.2); }
+    }
+
+    .step .num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #6366f1;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .arrow {
+      font-size: 1.5rem;
+      color: #6366f1;
+      animation: arrowPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes arrowPulse {
+      0%, 100% { opacity: 0.6; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(3px); }
+    }
+
+    .benefits-row {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .benefit {
+      background: #16161a;
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      width: 180px;
+      animation: cardGlow 4s ease-in-out infinite;
+    }
+
+    .benefit:nth-child(1) { animation-delay: 0s; }
+    .benefit:nth-child(2) { animation-delay: 0.5s; }
+    .benefit:nth-child(3) { animation-delay: 1s; }
+
+    @keyframes cardGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(99, 102, 241, 0); }
+      50% { box-shadow: 0 0 30px rgba(99, 102, 241, 0.15); border-color: rgba(99, 102, 241, 0.5); }
+    }
+
+    .benefit .icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .benefit h4 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .benefit p {
+      font-size: 0.85rem;
+      color: #a1a1aa;
+    }
+
+    .tagline {
+      text-align: center;
+      color: #a1a1aa;
+      font-size: 1.1rem;
+      margin-top: 1rem;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      font-size: 0.8rem;
+      color: #52525b;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo">
+    <div class="logo">AutoForge</div>
+    <p class="tagline">Smart Recruitment & Assessment Platform</p>
+
+    <div class="flow-animation">
+      <div class="step"><span class="num">1</span>Org Signup</div>
+      <span class="arrow">→</span>
+      <div class="step"><span class="num">2</span>Invite Team</div>
+      <span class="arrow">→</span>
+      <div class="step"><span class="num">3</span>Create Test</div>
+      <span class="arrow">→</span>
+      <div class="step"><span class="num">4</span>Add Questions</div>
+      <span class="arrow">→</span>
+      <div class="step"><span class="num">5</span>Get Reports</div>
+    </div>
+
+    <div class="benefits-row">
+      <div class="benefit">
+        <div class="icon">⏱️</div>
+        <h4>Timer-Enabled</h4>
+        <p>Fair assessments</p>
+      </div>
+      <div class="benefit">
+        <div class="icon">🤖</div>
+        <h4>Auto Evaluation</h4>
+        <p>Instant scores</p>
+      </div>
+      <div class="benefit">
+        <div class="icon">📊</div>
+        <h4>Rankings</h4>
+        <p>Shortlist fast</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint">Record this screen for animated GIF</div>
+</body>
+</html>

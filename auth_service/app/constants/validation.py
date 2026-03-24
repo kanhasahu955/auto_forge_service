@@ -1,0 +1,15 @@
+"""Validation constants."""
+
+# Password
+MIN_PASSWORD_LENGTH = 8
+MAX_PASSWORD_LENGTH = 128
+
+# Name
+MIN_NAME_LENGTH = 1
+MAX_NAME_LENGTH = 255
+
+# Email
+MAX_EMAIL_LENGTH = 255
+
+# Token
+DEFAULT_TOKEN_EXPIRE_MINUTES = 60

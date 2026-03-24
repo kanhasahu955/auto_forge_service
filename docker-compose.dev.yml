@@ -1,0 +1,58 @@
+# AutoForge — Development (hot reload)
+# Run: make dev  or  docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# Gateway: http://localhost:8000
+
+services:
+  auth:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
+    volumes: [./auth_service/app:/app/app]
+    environment:
+      - AUTH_ENVIRONMENT=development
+
+  organization:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8007 --reload
+    volumes: [./organization_service/app:/app/app]
+
+  question:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8002 --reload
+    volumes: [./question_service/app:/app/app]
+
+  practice:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8008 --reload
+    volumes: [./practice_service/app:/app/app]
+
+  assessment:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8003 --reload
+    volumes: [./assessment_service/app:/app/app]
+
+  attempt:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8004 --reload
+    volumes: [./attempt_service/app:/app/app]
+
+  judge:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8005 --reload
+    volumes: [./judge_service/app:/app/app]
+
+  contest:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8009 --reload
+    volumes: [./contest_service/app:/app/app]
+
+  interview:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8010 --reload
+    volumes: [./interview_service/app:/app/app]
+
+  reporting:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8006 --reload
+    volumes: [./reporting_service/app:/app/app]
+
+  proctoring:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8011 --reload
+    volumes: [./proctoring_service/app:/app/app]
+
+  billing:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8012 --reload
+    volumes: [./billing_service/app:/app/app]
+
+  gateway:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes: [./gateway/app:/app/app]

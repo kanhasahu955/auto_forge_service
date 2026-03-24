@@ -1,0 +1,83 @@
+# Auth Service GraphQL Schema
+# Generated from Strawberry. Endpoint: POST /api/v1/auth/graphql
+# Playground: GET /api/v1/auth/graphql
+
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ORG_ADMIN
+  RECRUITER
+  INTERVIEWER
+  TRAINER
+  STUDENT
+  CANDIDATE
+  REVIEWER
+}
+
+type User {
+  id: ID!
+  email: String!
+  name: String!
+  tenantId: String
+  role: String!
+  isActive: Boolean!
+  emailVerified: Boolean!
+  createdAt: DateTime!
+}
+
+scalar DateTime
+
+type TokenPayload {
+  accessToken: String!
+  refreshToken: String
+  tokenType: String!
+  expiresIn: Int!
+  refreshExpiresIn: Int
+}
+
+type HealthInfo {
+  status: String!
+  service: String!
+}
+
+type Query {
+  """Health check - service status"""
+  health: HealthInfo!
+
+  """Current authenticated user. Requires Bearer token or cookie."""
+  me: User!
+}
+
+input RegisterInput {
+  email: String!
+  password: String!
+  name: String!
+  role: UserRole = STUDENT
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input RefreshTokenInput {
+  refreshToken: String!
+}
+
+type Mutation {
+  """Sign up - create new user with role (student, candidate, recruiter, etc.)"""
+  register(input: RegisterInput!): User!
+
+  """Log in - authenticate and receive access + refresh tokens"""
+  login(input: LoginInput!): TokenPayload!
+
+  """Refresh tokens using refresh_token. No auth required."""
+  refreshToken(input: RefreshTokenInput!): TokenPayload!
+
+  """Refresh tokens using current Bearer. Returns new access + refresh."""
+  refresh: TokenPayload!
+}

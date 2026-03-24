@@ -1,0 +1,233 @@
+# GraphQL Examples — use in Playground at /api/v1/organizations/graphql
+
+# ─── Query: Health ───────────────────────────────────────────────────────────
+query Health {
+  health {
+    status
+    service
+  }
+}
+
+# ─── Query: Organizations ───────────────────────────────────────────────────
+query Organizations {
+  organizations(limit: 10, offset: 0) {
+    items {
+      id
+      name
+      slug
+      type
+      status
+      createdAt
+      updatedAt
+    }
+    total
+  }
+}
+
+# ─── Query: Organization by id ──────────────────────────────────────────────
+query OrganizationById {
+  organization(id: 1) {
+    id
+    name
+    slug
+    type
+    status
+  }
+}
+
+# ─── Query: Organization by slug ────────────────────────────────────────────
+query OrganizationBySlug {
+  organization(slug: "acme-corp") {
+    id
+    name
+    slug
+    type
+    status
+  }
+}
+
+# ─── Query: Activities ───────────────────────────────────────────────────────
+query Activities {
+  activities(organizationId: 1, limit: 10) {
+    items {
+      id
+      organizationId
+      type
+      name
+      slug
+      status
+    }
+    total
+  }
+}
+
+# ─── Query: Activities by type (PRACTICE, ASSESSMENT, INTERVIEW, CONTEST) ─────
+query ActivitiesByType {
+  activities(organizationId: 1, type: PRACTICE) {
+    items { id name type status }
+    total
+  }
+}
+
+# ─── Mutation: Create organization ───────────────────────────────────────────
+mutation CreateOrganization {
+  createOrganization(
+    input: {
+      name: "Acme Corp"
+      slug: "acme-corp"
+      type: COMPANY
+      status: ACTIVE
+    }
+  ) {
+    id
+    name
+    slug
+    type
+    status
+  }
+}
+
+# ─── Mutation: Create activity ───────────────────────────────────────────────
+mutation CreateActivity {
+  createActivity(
+    input: {
+      organizationId: 1
+      type: PRACTICE
+      name: "Python Basics"
+      slug: "python-basics"
+      status: ACTIVE
+    }
+  ) {
+    id
+    organizationId
+    type
+    name
+    slug
+    status
+  }
+}
+
+# ─── Organization Flow: Step 2 — Invite team members ──────────────────────────
+mutation InviteMember {
+  inviteMember(
+    input: { organizationId: 1, email: "recruiter@example.com", role: RECRUITER }
+  ) {
+    id
+    email
+    role
+    token
+    expiresAt
+  }
+}
+
+# ─── Organization Flow: Step 3 — Create assessment ───────────────────────────
+mutation CreateAssessment {
+  createAssessment(
+    input: {
+      organizationId: 1
+      name: "Backend Developer Test"
+      slug: "backend-dev-test"
+      description: "Technical assessment for backend role"
+      durationMinutes: 60
+      status: "DRAFT"
+    }
+  ) {
+    id
+    name
+    slug
+    durationMinutes
+    status
+  }
+}
+
+# ─── Organization Flow: Step 4 — Add questions (Coding, MCQ, SQL) ─────────────
+mutation AddQuestion {
+  addQuestion(
+    input: {
+      assessmentId: 1
+      type: CODING
+      title: "Reverse a string"
+      content: "Write a function to reverse a string in Python."
+      correctAnswer: "expected_output"
+      sortOrder: 0
+      maxScore: 10
+    }
+  ) {
+    id
+    assessmentId
+    type
+    title
+    maxScore
+  }
+}
+
+# ─── Organization Flow: Step 5 — Invite candidates ───────────────────────────
+mutation InviteCandidate {
+  inviteCandidate(input: { assessmentId: 1, email: "candidate@example.com" }) {
+    id
+    assessmentId
+    email
+    token
+    expiresAt
+    status
+  }
+}
+
+# ─── Organization Flow: Step 6 — Start attempt ───────────────────────────────
+mutation StartAttempt {
+  startAttempt(
+    input: {
+      assessmentId: 1
+      candidateEmail: "candidate@example.com"
+    }
+  ) {
+    id
+    assessmentId
+    candidateEmail
+    startedAt
+    status
+  }
+}
+
+# ─── Query: Org flow ─────────────────────────────────────────────────────────
+query OrgFlow {
+  organizationMembers(organizationId: 1) {
+    id
+    role
+    userId
+  }
+  memberInvitations(organizationId: 1) {
+    id
+    email
+    role
+    status
+  }
+  assessments(organizationId: 1) {
+    id
+    name
+    slug
+    status
+  }
+  questions(assessmentId: 1) {
+    id
+    type
+    title
+    maxScore
+  }
+  candidateInvitations(assessmentId: 1) {
+    id
+    email
+    status
+  }
+  testAttempts(assessmentId: 1) {
+    id
+    candidateEmail
+    status
+  }
+  attemptResult(attemptId: 1) {
+    totalScore
+    maxScore
+    percentage
+    rank
+  }
+}

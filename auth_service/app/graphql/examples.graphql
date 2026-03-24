@@ -1,0 +1,72 @@
+# GraphQL Examples — use in Playground at /api/v1/auth/graphql
+
+# ─── Query: Health ──────────────────────────────────────────────────────────
+query Health {
+  health {
+    status
+    service
+  }
+}
+
+# ─── Query: Me (requires Bearer token) ───────────────────────────────────────
+query Me {
+  me {
+    id
+    email
+    name
+    role
+    isActive
+    emailVerified
+    createdAt
+  }
+}
+
+# ─── Mutation: Register ──────────────────────────────────────────────────────
+mutation Register {
+  register(
+    input: {
+      email: "john@example.com"
+      password: "SecurePass123"
+      name: "John Doe"
+      role: STUDENT  # or CANDIDATE, RECRUITER, INTERVIEWER, TRAINER, ORG_ADMIN, SUPER_ADMIN, REVIEWER
+    }
+  ) {
+    id
+    email
+    name
+    role
+    isActive
+    createdAt
+  }
+}
+
+# ─── Mutation: Login ─────────────────────────────────────────────────────────
+mutation Login {
+  login(input: { email: "john@example.com", password: "SecurePass123" }) {
+    accessToken
+    refreshToken
+    tokenType
+    expiresIn
+    refreshExpiresIn
+  }
+}
+
+# ─── Mutation: Refresh (using refresh_token from login) ──────────────────────
+mutation RefreshToken {
+  refreshToken(input: { refreshToken: "YOUR_REFRESH_TOKEN_HERE" }) {
+    accessToken
+    refreshToken
+    expiresIn
+    refreshExpiresIn
+  }
+}
+
+# ─── Mutation: Refresh (using Bearer — set Authorization header) ──────────────
+mutation Refresh {
+  refresh {
+    accessToken
+    refreshToken
+    expiresIn
+    refreshExpiresIn
+  }
+}
