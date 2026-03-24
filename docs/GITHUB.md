@@ -48,3 +48,4 @@ npm install
 ```
 
 `npm install` runs `prepare` → Husky so `commit-msg` hooks are active.
+# troubleshooting
