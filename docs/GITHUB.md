@@ -48,4 +48,30 @@ npm install
 ```
 
 `npm install` runs `prepare` → Husky so `commit-msg` hooks are active.
-# troubleshooting
+
+## Troubleshooting
+
+### Always work inside `backend/`
+
+This folder is its **own** Git repo (like `frontends/`). Run all commands from here:
+
+```bash
+cd path/to/bakerywala_v2/backend
+git status
+```
+
+Do **not** use a second Git repo in the parent folder (`bakerywala_v2/.git`) — it conflicts with `backend/.git` and breaks `git add` / commits.
+
+### `git commit` fails on commitlint
+
+1. Run `npm install` in `backend` so `node_modules/.bin/commitlint` exists.
+2. Use a valid message: `feat: description` (type + lowercase description). Or run `npm run commit`.
+3. To bypass hooks once (not recommended): `HUSKY=0 git commit -m "..."`.
+
+### Push denied or no remote
+
+```bash
+git remote -v
+git remote add origin git@github.com:<user>/<repo>.git
+git push -u origin main
+```
